@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sonae-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiSonae",
+  "ontologySha256": "9189dcca087ad1aa6899b2091a03630525b76f20376ad13891b90affeca12002",
+  "ontologyMetadataSha256": "a2d581c911b12a4014d964a9643079212fceb15fd077354e84dd1e89a8d6e93d",
+  "sdkTreeSha256": "a82d0039d987b38cace765ec2794f170fe4a17126f2761c3dbc980d993b59b71",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cb3eb092105c214b8d01ea6d30b340c178837aafc6cbc587eef487e6ff31a9a0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "5df2638e62c09505fd1ddbd4e87a3fb57dbbae7839ce4d029b2ef7fce26cf7a0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5c5a1e0898a279dbeaa4ef40aa5062f329bb0e4dfefbc037f26950964f482f61"
+    },
+    {
+      "path": "sdk/ontology/actions/concludeReadinessReview.ts",
+      "sha256": "b19bfb63463db478a504d9632a7f43bd2926d7171d6b1fb29625c2b9f66a65ac"
+    },
+    {
+      "path": "sdk/ontology/actions/conductPreparednessDrill.ts",
+      "sha256": "b52480c76a16fe444ebe2039e8ac652f37d4c7e16035cbb4779cbf7c9e31349a"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchEarlyWarning.ts",
+      "sha256": "7e07fe75d886d74445ec83df2e961e003b01afeb94efdc42ac20f4a1255a3d01"
+    },
+    {
+      "path": "sdk/ontology/actions/registerHazardSignal.ts",
+      "sha256": "f83a0091929eb4f65e745670d82079ce20f88e922ac7c8ee4a9e5a086ce00f3e"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSiteRiskProfile.ts",
+      "sha256": "22fa0ad5cbf1fd00b0fb4d2ce4c5fc44d93fa044bdfd498963ef15caea2dc727"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1b3ae5ded8c04238fa8a9e94d05017e9f76e10dfb7a64158fd99833a39dca1e0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "88a95a915cbdb4797c68181d030a5ad8a17c8f9b8f6adcbace8b154f02e785ab"
+    },
+    {
+      "path": "sdk/ontology/objects/DrillAttestation.ts",
+      "sha256": "79372bc05c38cfcd2656fa82a666d2d07a65dcf08591a54dc914169c8d31dc61"
+    },
+    {
+      "path": "sdk/ontology/objects/EarlyWarningRelay.ts",
+      "sha256": "ccadd7b926ee8569e2fb388b6199013b64838e8f00161b34d0effb610a0c7338"
+    },
+    {
+      "path": "sdk/ontology/objects/HazardSignalRecord.ts",
+      "sha256": "c8cdf35b39be781a4d9d93134b9f4ae4fb6cf01b7314e062cbf50b009a3b0151"
+    },
+    {
+      "path": "sdk/ontology/objects/PreparednessPlan.ts",
+      "sha256": "4905d7719d2e946d28a8b63357248e163d89e9c83fdb2c9cd9b726ee55254b43"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteRiskProfile.ts",
+      "sha256": "642d1e230c27f0b937dffd9a171ca2a56e36bd263684a689bca19572f499c42c"
+    },
+    {
+      "path": "sdk/ontology/objects/SonaeReadinessReview.ts",
+      "sha256": "a50cb736e04e59ddb8d319a0b65652a87406381ec226b36b917915018c86b073"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
