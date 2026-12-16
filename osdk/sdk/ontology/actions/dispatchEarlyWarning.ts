@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchEarlyWarning {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    acknowledged: {
-      displayName: 'Acknowledged';
+    acknowledgedAt: {
+      displayName: 'AcknowledgedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,22 +59,28 @@ export namespace dispatchEarlyWarning {
       nullable: false;
       type: 'string';
     };
-    messageContent: {
-      displayName: 'MessageContent';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    relayChannel: {
-      displayName: 'RelayChannel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    targetAudience: {
-      displayName: 'TargetAudience';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    relayConfirmed: {
+      displayName: 'RelayConfirmed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetChannels: {
+      displayName: 'TargetChannels';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +98,12 @@ export namespace dispatchEarlyWarning {
   };
 
   /**
-   * Creates and dispatches an early-warning relay message to designated downstream actors and community channels.
+   * Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors.
    */
   export interface Params {
-    readonly acknowledged?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly acknowledgedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +117,13 @@ export namespace dispatchEarlyWarning {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly messageContent: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly relayChannel: ActionParam.PrimitiveType<'string'>;
+    readonly relayConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly targetAudience?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetChannels: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace dispatchEarlyWarning {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates and dispatches an early-warning relay message to designated downstream actors and community channels.
+     * Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchEarlyWarning.Params,
@@ -132,29 +148,31 @@ export namespace dispatchEarlyWarning {
 }
 
 /**
- * Creates and dispatches an early-warning relay message to designated downstream actors and community channels.
+ * Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [acknowledged]
+ * @param {ActionParam.PrimitiveType<"timestamp">} acknowledgedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} messageContent
- * @param {ActionParam.PrimitiveType<"string">} relayChannel
- * @param {ActionParam.PrimitiveType<"string">} [targetAudience]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [relayConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetChannels
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchEarlyWarning extends ActionDefinition<dispatchEarlyWarning.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchEarlyWarning';
-    description: 'Creates and dispatches an early-warning relay message to designated downstream actors and community channels.';
+    description: 'Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors.';
     displayName: 'Dispatch Early Warning';
     modifiedEntities: {
       EarlyWarningRelay: {

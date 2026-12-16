@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-sonae")
   (:iri-base "https://itonami.cloud/ns/sonae-preparedness#")
-
-  (class :sonae-preparedness/SiteRiskProfile
-    (:extends [:kotoba/Resource])
-    (:implements [:sonae-preparedness/DomainGovernedArtifact])
-    (:primary-key :sonae-preparedness/entityId)
-    (:required [:sonae-preparedness/entityId :sonae-preparedness/siteName :sonae-preparedness/latitude :sonae-preparedness/longitude :sonae-preparedness/riskLevel :sonae-preparedness/populationDensity :sonae-preparedness/lastAssessment])
-    (:invariant "A hazard signal must reach confirmed state before any early warning relay can be dispatched from it.")
-    (:meaning "Governs the state transitions of a hazard signal from detection through confirmation to relay dispatch."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :sonae-preparedness/HazardSignalRecord
     (:extends [:kotoba/Resource])
-    (:implements [:sonae-preparedness/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sonae-preparedness/entityId)
-    (:required [:sonae-preparedness/entityId :sonae-preparedness/signalSource :sonae-preparedness/hazardType :sonae-preparedness/severity :sonae-preparedness/detectedAt :sonae-preparedness/confidence])
-    (:invariant "Risk level must be recalculated whenever hazard signal severity or population density changes.")
-    (:meaning "Encapsulates the risk evaluation logic and ensures risk levels are consistent with hazard exposure and population data."))
+    (:required [:sonae-preparedness/entityId :sonae-preparedness/signalSource :sonae-preparedness/hazardCategory :sonae-preparedness/severityLevel :sonae-preparedness/detectedAt :sonae-preparedness/relayStatus])
+    (:invariant "A HazardSignalRecord must have a non-null detectedAt before any EarlyWarningRelay can be dispatched against it.")
+    (:meaning "Governs the state transitions of a hazard signal from detection through relay dispatch to expiry."))
 
   (class :sonae-preparedness/EarlyWarningRelay
     (:extends [:kotoba/Resource])
-    (:implements [:sonae-preparedness/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sonae-preparedness/entityId)
-    (:required [:sonae-preparedness/entityId :sonae-preparedness/relayChannel :sonae-preparedness/messageContent :sonae-preparedness/dispatchedAt :sonae-preparedness/acknowledged :sonae-preparedness/targetAudience])
-    (:invariant "A preparedness plan with no drill attestation in the last 12 months must be flagged as stale.")
-    (:meaning "Enforces that preparedness plans remain current and are validated through regular drill attestations."))
+    (:required [:sonae-preparedness/entityId :sonae-preparedness/dispatchedAt :sonae-preparedness/targetChannels :sonae-preparedness/acknowledgedAt :sonae-preparedness/relayConfirmed])
+    (:invariant "riskScore must always satisfy 0.0 <= riskScore <= 10.0; populationAtRisk must be >= 0.")
+    (:meaning "Encapsulates the risk computation logic and ensures risk scores remain within the valid 0.0–10.0 range."))
+
+  (class :sonae-preparedness/SiteRiskProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :sonae-preparedness/entityId)
+    (:required [:sonae-preparedness/entityId :sonae-preparedness/siteName :sonae-preparedness/riskScore :sonae-preparedness/populationAtRisk :sonae-preparedness/lastAssessedAt :sonae-preparedness/mitigationActive :sonae-preparedness/vulnerableGroupCount])
+    (:invariant "A DrillAttestation may only be linked to a PreparednessPlan where planActive is true.")
+    (:meaning "Enforces that a drill attestation cannot be created unless a governing PreparednessPlan exists and is active."))
 
   (class :sonae-preparedness/PreparednessPlan
     (:extends [:kotoba/Resource])
-    (:implements [:sonae-preparedness/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sonae-preparedness/entityId)
-    (:required [:sonae-preparedness/entityId :sonae-preparedness/planName :sonae-preparedness/coverageArea :sonae-preparedness/resourceInventory :sonae-preparedness/lastReviewed :sonae-preparedness/isActive])
-    (:invariant "Every early warning relay must reference a confirmed hazard signal and use an authorized relay channel.")
-    (:meaning "Ensures early warning relays are dispatched through authorized channels and maintain audit trail."))
+    (:required [:sonae-preparedness/entityId :sonae-preparedness/planVersion :sonae-preparedness/evacuationRoutes :sonae-preparedness/resourceStagingPoints :sonae-preparedness/lastReviewedAt :sonae-preparedness/planActive])
+    (:invariant "certificationGranted may only be true if at least one linked DrillAttestation has drillPassed equal to true.")
+    (:meaning "Ensures that a SonaeReadinessReview requires at least one supporting DrillAttestation before conclusion."))
 
   (class :sonae-preparedness/DrillAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:sonae-preparedness/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sonae-preparedness/entityId)
-    (:required [:sonae-preparedness/entityId :sonae-preparedness/drillName :sonae-preparedness/participatingUnits :sonae-preparedness/conductedAt :sonae-preparedness/outcome :sonae-preparedness/attestedBy])
-    (:invariant "A readiness review must cover at least 80 percent of active site risk profiles before it can be concluded.")
-    (:meaning "Defines the scope and completeness requirements for periodic readiness reviews across monitored sites."))
+    (:required [:sonae-preparedness/entityId :sonae-preparedness/drillType :sonae-preparedness/conductedAt :sonae-preparedness/participantCount :sonae-preparedness/responseTimeSeconds :sonae-preparedness/attestedBy :sonae-preparedness/drillPassed])
+    (:invariant "Any object with egressPermitted equal to false must not have any outbound link to an object outside the sonae governance domain.")
+    (:meaning "Enforces the Green-Cross ADR-2608130100 egress posture, preventing unauthorized data flow beyond the governance boundary."))
 
   (class :sonae-preparedness/SonaeReadinessReview
     (:extends [:kotoba/Resource])
-    (:implements [:sonae-preparedness/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :sonae-preparedness/entityId)
-    (:required [:sonae-preparedness/entityId :sonae-preparedness/reviewPeriod :sonae-preparedness/overallReadiness :sonae-preparedness/sitesReviewed :sonae-preparedness/concludedAt :sonae-preparedness/actionItemsOpen])
+    (:required [:sonae-preparedness/entityId :sonae-preparedness/reviewScope :sonae-preparedness/reviewerIdentity :sonae-preparedness/concludedAt :sonae-preparedness/readinessScore :sonae-preparedness/certificationGranted])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Periodic readiness review assessing the overall preparedness posture across all monitored sites and plans."))
+    (:meaning "A governance review cycle that assesses overall preparedness posture and authorizes or denies readiness certification."))
 
-  (relation :sonae-preparedness/siteRiskProfileHasHazardSignal
-    (:from :sonae-preparedness/SiteRiskProfile)
-    (:to :sonae-preparedness/HazardSignalRecord)
-    (:foreign-key :sonae-preparedness/entityId))
-
-  (relation :sonae-preparedness/hazardSignalTriggeredWarningRelay
+  (relation :sonae-preparedness/hazardSignalToRelay
     (:from :sonae-preparedness/HazardSignalRecord)
     (:to :sonae-preparedness/EarlyWarningRelay)
     (:foreign-key :sonae-preparedness/entityId))
 
-  (relation :sonae-preparedness/siteRiskProfileCoveredByPlan
+  (relation :sonae-preparedness/siteRiskToPreparednessPlan
     (:from :sonae-preparedness/SiteRiskProfile)
     (:to :sonae-preparedness/PreparednessPlan)
     (:foreign-key :sonae-preparedness/entityId))
 
-  (relation :sonae-preparedness/preparednessPlanValidatedByDrill
+  (relation :sonae-preparedness/preparednessPlanToDrillAttestation
     (:from :sonae-preparedness/PreparednessPlan)
     (:to :sonae-preparedness/DrillAttestation)
     (:foreign-key :sonae-preparedness/entityId))
 
-  (relation :sonae-preparedness/readinessReviewCoversSite
-    (:from :sonae-preparedness/SonaeReadinessReview)
-    (:to :sonae-preparedness/SiteRiskProfile)
+  (relation :sonae-preparedness/drillAttestationToReadinessReview
+    (:from :sonae-preparedness/DrillAttestation)
+    (:to :sonae-preparedness/SonaeReadinessReview)
     (:foreign-key :sonae-preparedness/entityId))
+
+  (relation :sonae-preparedness/siteRiskToHazardSignal
+    (:from :sonae-preparedness/SiteRiskProfile)
+    (:to :sonae-preparedness/HazardSignalRecord)
+    (:foreign-key :sonae-preparedness/entityId))
+
+  (cross-relation :sonae-preparedness/sonaePreparednessToRepositoryAnchor
+    (:from :sonae-preparedness/HazardSignalRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :sonae-preparedness/repositoryAnchorId))
+
+  (cross-relation :sonae-preparedness/sonaePreparednessToCanonicalParent
+    (:from :sonae-preparedness/HazardSignalRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :sonae-preparedness/canonicalTargetId))
 
   (action :sonae-preparedness/register-hazard-signal
     (:target :sonae-preparedness/HazardSignalRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing."))
+    (:meaning "Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline."))
 
   (action :sonae-preparedness/dispatch-early-warning
     (:target :sonae-preparedness/EarlyWarningRelay)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates and dispatches an early-warning relay message to designated downstream actors and community channels."))
+    (:meaning "Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors."))
 
   (action :sonae-preparedness/update-site-risk-profile
     (:target :sonae-preparedness/SiteRiskProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the risk assessment for a geographic site, recalculating aggregate risk level and population exposure metrics."))
+    (:meaning "Updates the risk score, population-at-risk, and mitigation status for a site risk profile based on new assessment data."))
 
   (action :sonae-preparedness/conduct-preparedness-drill
     (:target :sonae-preparedness/DrillAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the completion of a preparedness drill exercise and generates an attestation with outcome classification."))
+    (:meaning "Records the execution of a preparedness drill and generates an attestation with measured response metrics."))
 
   (action :sonae-preparedness/conclude-readiness-review
     (:target :sonae-preparedness/SonaeReadinessReview)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items."))
+    (:meaning "Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification."))
 
 )

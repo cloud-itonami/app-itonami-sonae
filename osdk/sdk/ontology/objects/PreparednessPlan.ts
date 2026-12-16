@@ -18,31 +18,34 @@ import type {
 
 export namespace PreparednessPlan {
   export type PropertyKeys =
-    | 'coverageArea'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'evacuationRoutes'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastReviewed'
-    | 'planName'
-    | 'resourceInventory'
+    | 'lastReviewedAt'
+    | 'ontologyVerificationState'
+    | 'planActive'
+    | 'planVersion'
+    | 'repositoryAnchorId'
+    | 'resourceStagingPoints'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredSite: $SingleLinkAccessor<SiteRiskProfile>;
-    readonly drillAttestations: DrillAttestation.ObjectSet;
+    readonly drillRecords: DrillAttestation.ObjectSet;
+    readonly riskProfile: $SingleLinkAccessor<SiteRiskProfile>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageArea'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageArea: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +67,12 @@ export namespace PreparednessPlan {
     /**
      *   property status: active
      *
+     *   display name: 'EvacuationRoutes'
+     */
+    readonly evacuationRoutes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +85,39 @@ export namespace PreparednessPlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastReviewedAt'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewed: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanName'
+     *   display name: 'PlanActive'
      */
-    readonly planName: $PropType['string'] | undefined;
+    readonly planActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResourceInventory'
+     *   display name: 'PlanVersion'
      */
-    readonly resourceInventory: $PropType['string'] | undefined;
+    readonly planVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResourceStagingPoints'
+     */
+    readonly resourceStagingPoints: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface PreparednessPlan extends $ObjectTypeDefinition {
     strictProps: PreparednessPlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PreparednessPlan';
-    description: 'Community-level preparedness plan documenting mitigation measures, resource pre-positioning, and evacuation readiness.';
+    description: 'A structured preparedness plan for a site or community, detailing evacuation routes, resource pre-positioning, and communication protocols.';
     displayName: 'Preparedness Plan';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface PreparednessPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredSite: $ObjectMetadata.Link<SiteRiskProfile, false>;
-      drillAttestations: $ObjectMetadata.Link<DrillAttestation, true>;
+      drillRecords: $ObjectMetadata.Link<DrillAttestation, true>;
+      riskProfile: $ObjectMetadata.Link<SiteRiskProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,9 @@ export interface PreparednessPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageArea'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageArea: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +209,12 @@ export interface PreparednessPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EvacuationRoutes'
+       */
+      evacuationRoutes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +227,39 @@ export interface PreparednessPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastReviewedAt'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewed'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewed: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanName'
+       *   display name: 'PlanActive'
        */
-      planName: $PropertyDef<'string', 'nullable', 'single'>;
+      planActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResourceInventory'
+       *   display name: 'PlanVersion'
        */
-      resourceInventory: $PropertyDef<'string', 'nullable', 'single'>;
+      planVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResourceStagingPoints'
+       */
+      resourceStagingPoints: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

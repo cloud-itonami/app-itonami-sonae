@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HazardSignalRecord } from './HazardSignalRecord.js';
 import type { PreparednessPlan } from './PreparednessPlan.js';
-import type { SonaeReadinessReview } from './SonaeReadinessReview.js';
+import type { HazardSignalRecord } from './HazardSignalRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +18,35 @@ import type {
 
 export namespace SiteRiskProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastAssessment'
-    | 'latitude'
-    | 'longitude'
-    | 'populationDensity'
-    | 'riskLevel'
+    | 'lastAssessedAt'
+    | 'mitigationActive'
+    | 'ontologyVerificationState'
+    | 'populationAtRisk'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'siteName'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'vulnerableGroupCount';
 
   export interface Links {
-    readonly hazardSignals: HazardSignalRecord.ObjectSet;
-    readonly preparednessPlans: PreparednessPlan.ObjectSet;
-    readonly reviewingReview: $SingleLinkAccessor<SonaeReadinessReview>;
+    readonly associatedPlans: PreparednessPlan.ObjectSet;
+    readonly observedSignals: HazardSignalRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,33 +80,39 @@ export namespace SiteRiskProfile {
     /**
      *   property status: active
      *
-     *   display name: 'LastAssessment'
+     *   display name: 'LastAssessedAt'
      */
-    readonly lastAssessment: $PropType['timestamp'] | undefined;
+    readonly lastAssessedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Latitude'
+     *   display name: 'MitigationActive'
      */
-    readonly latitude: $PropType['double'] | undefined;
+    readonly mitigationActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Longitude'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly longitude: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PopulationDensity'
+     *   display name: 'PopulationAtRisk'
      */
-    readonly populationDensity: $PropType['integer'] | undefined;
+    readonly populationAtRisk: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -118,6 +131,12 @@ export namespace SiteRiskProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VulnerableGroupCount'
+     */
+    readonly vulnerableGroupCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +167,7 @@ export interface SiteRiskProfile extends $ObjectTypeDefinition {
     strictProps: SiteRiskProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SiteRiskProfile';
-    description: 'Assessed risk profile for a geographic site, capturing hazard exposure, vulnerability, and historical incident data.';
+    description: 'A risk assessment record for a specific geographic site, capturing vulnerability, exposure, and mitigation posture.';
     displayName: 'Site Risk Profile';
     icon: {
       type: 'blueprint';
@@ -157,20 +176,25 @@ export interface SiteRiskProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hazardSignals: $ObjectMetadata.Link<HazardSignalRecord, true>;
-      preparednessPlans: $ObjectMetadata.Link<PreparednessPlan, true>;
-      reviewingReview: $ObjectMetadata.Link<SonaeReadinessReview, false>;
+      associatedPlans: $ObjectMetadata.Link<PreparednessPlan, true>;
+      observedSignals: $ObjectMetadata.Link<HazardSignalRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +228,39 @@ export interface SiteRiskProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastAssessment'
+       *   display name: 'LastAssessedAt'
        */
-      lastAssessment: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastAssessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Latitude'
+       *   display name: 'MitigationActive'
        */
-      latitude: $PropertyDef<'double', 'nullable', 'single'>;
+      mitigationActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Longitude'
+       *   display name: 'OntologyVerificationState'
        */
-      longitude: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationDensity'
+       *   display name: 'PopulationAtRisk'
        */
-      populationDensity: $PropertyDef<'integer', 'nullable', 'single'>;
+      populationAtRisk: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,6 +279,12 @@ export interface SiteRiskProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VulnerableGroupCount'
+       */
+      vulnerableGroupCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SiteRiskProfile';
     status: 'ACTIVE';

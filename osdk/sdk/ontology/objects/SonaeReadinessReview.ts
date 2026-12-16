@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteRiskProfile } from './SiteRiskProfile.js';
+import type { DrillAttestation } from './DrillAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,39 @@ import type {
 
 export namespace SonaeReadinessReview {
   export type PropertyKeys =
-    | 'actionItemsOpen'
+    | 'canonicalTargetId'
+    | 'certificationGranted'
     | 'concludedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'overallReadiness'
-    | 'reviewPeriod'
-    | 'sitesReviewed'
+    | 'ontologyVerificationState'
+    | 'readinessScore'
+    | 'repositoryAnchorId'
+    | 'reviewerIdentity'
+    | 'reviewScope'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reviewedSites: SiteRiskProfile.ObjectSet;
+    readonly reviewContext: $SingleLinkAccessor<DrillAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionItemsOpen'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionItemsOpen: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertificationGranted'
+     */
+    readonly certificationGranted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace SonaeReadinessReview {
     /**
      *   property status: active
      *
-     *   display name: 'OverallReadiness'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly overallReadiness: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewPeriod'
+     *   display name: 'ReadinessScore'
      */
-    readonly reviewPeriod: $PropType['string'] | undefined;
+    readonly readinessScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SitesReviewed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sitesReviewed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerIdentity'
+     */
+    readonly reviewerIdentity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewScope'
+     */
+    readonly reviewScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SonaeReadinessReview extends $ObjectTypeDefinition {
     strictProps: SonaeReadinessReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SonaeReadinessReview';
-    description: 'Periodic readiness review assessing the overall preparedness posture across all monitored sites and plans.';
+    description: 'A governance review cycle that assesses overall preparedness posture and authorizes or denies readiness certification.';
     displayName: 'Sonae Readiness Review';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface SonaeReadinessReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reviewedSites: $ObjectMetadata.Link<SiteRiskProfile, true>;
+      reviewContext: $ObjectMetadata.Link<DrillAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,15 @@ export interface SonaeReadinessReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActionItemsOpen'
+       *   display name: 'CanonicalTargetId'
        */
-      actionItemsOpen: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertificationGranted'
+       */
+      certificationGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface SonaeReadinessReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OverallReadiness'
+       *   display name: 'OntologyVerificationState'
        */
-      overallReadiness: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewPeriod'
+       *   display name: 'ReadinessScore'
        */
-      reviewPeriod: $PropertyDef<'string', 'nullable', 'single'>;
+      readinessScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SitesReviewed'
+       *   display name: 'RepositoryAnchorId'
        */
-      sitesReviewed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerIdentity'
+       */
+      reviewerIdentity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewScope'
+       */
+      reviewScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sonae-v1",
   "ontologyApiName": "cloudItonamiAppItonamiSonae",
-  "ontologySha256": "9189dcca087ad1aa6899b2091a03630525b76f20376ad13891b90affeca12002",
-  "ontologyMetadataSha256": "a2d581c911b12a4014d964a9643079212fceb15fd077354e84dd1e89a8d6e93d",
-  "sdkTreeSha256": "a82d0039d987b38cace765ec2794f170fe4a17126f2761c3dbc980d993b59b71",
-  "fileCount": 19,
+  "ontologySha256": "4b8c1e65b58653633dba0066e1967deb800987b1aac88aa8dc65bda68c8f2898",
+  "ontologyMetadataSha256": "53658ba243ec0478677a97afd1867da8009707e938448e2722abf0cf123b5715",
+  "sdkTreeSha256": "ad2026ca74b7049f41a996b0c6f9e60ca1bfbac0a89c675bb8e26f643c6a2446",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "5df2638e62c09505fd1ddbd4e87a3fb57dbbae7839ce4d029b2ef7fce26cf7a0"
+      "sha256": "83f7cecd9517cf39d783809c1ec6e63ee6625f730780e2da1f7b537cbd9e8b12"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/concludeReadinessReview.ts",
-      "sha256": "b19bfb63463db478a504d9632a7f43bd2926d7171d6b1fb29625c2b9f66a65ac"
+      "sha256": "94f37a9661fdbec459b9de241a1c144e51c6ab6a083fba2717fd31e5abaefc1f"
     },
     {
       "path": "sdk/ontology/actions/conductPreparednessDrill.ts",
-      "sha256": "b52480c76a16fe444ebe2039e8ac652f37d4c7e16035cbb4779cbf7c9e31349a"
+      "sha256": "a2d35fba1723dccdad105de65bb73e8448dcff7eef27585f5801e816b95eaf59"
     },
     {
       "path": "sdk/ontology/actions/dispatchEarlyWarning.ts",
-      "sha256": "7e07fe75d886d74445ec83df2e961e003b01afeb94efdc42ac20f4a1255a3d01"
+      "sha256": "ca50055641fc2382362346974175cfd50c135c5a814ea5c0a9fdca43d818948e"
     },
     {
       "path": "sdk/ontology/actions/registerHazardSignal.ts",
-      "sha256": "f83a0091929eb4f65e745670d82079ce20f88e922ac7c8ee4a9e5a086ce00f3e"
+      "sha256": "e2b2e7f31eab85e5c69efbae610c2a86fea8b71a89333e69b2c69d1afb01ab82"
     },
     {
       "path": "sdk/ontology/actions/updateSiteRiskProfile.ts",
-      "sha256": "22fa0ad5cbf1fd00b0fb4d2ce4c5fc44d93fa044bdfd498963ef15caea2dc727"
+      "sha256": "641e3cacc2089ae88c49164d21895f813c144631b8e8f6f2a9bc761e3fa6ba46"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "1b3ae5ded8c04238fa8a9e94d05017e9f76e10dfb7a64158fd99833a39dca1e0"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "88a95a915cbdb4797c68181d030a5ad8a17c8f9b8f6adcbace8b154f02e785ab"
+      "sha256": "8ec4895e49e1d4008095d55783682da28d17124555254c66ad8b3b5c1e181706"
     },
     {
       "path": "sdk/ontology/objects/DrillAttestation.ts",
-      "sha256": "79372bc05c38cfcd2656fa82a666d2d07a65dcf08591a54dc914169c8d31dc61"
+      "sha256": "7cf001d2a2624c8f495c1aeda0a50882a63f7aa85db7a4b7748b75a94ee27a63"
     },
     {
       "path": "sdk/ontology/objects/EarlyWarningRelay.ts",
-      "sha256": "ccadd7b926ee8569e2fb388b6199013b64838e8f00161b34d0effb610a0c7338"
+      "sha256": "14f308d14a8b247b066672dd65d96806eb4d22450e59ca0fc3246d0db068bb4d"
     },
     {
       "path": "sdk/ontology/objects/HazardSignalRecord.ts",
-      "sha256": "c8cdf35b39be781a4d9d93134b9f4ae4fb6cf01b7314e062cbf50b009a3b0151"
+      "sha256": "368d9b92d117c7a731327c0fc8fec603e2ae9c9af8ecede65660762ed657d2eb"
     },
     {
       "path": "sdk/ontology/objects/PreparednessPlan.ts",
-      "sha256": "4905d7719d2e946d28a8b63357248e163d89e9c83fdb2c9cd9b726ee55254b43"
+      "sha256": "e726dd69800675d45d03362bd047adc5c0a9b80db21c4ec27b6f7064996b0b2d"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "7c092458a242bc1c791d8fa0487d8b377af03b32cde2f5a26da83b636b7e1e3c"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "a9918ceacc27835cc2c32ebc4593345a1f7ac5932a634581160398f9d7039d2a"
     },
     {
       "path": "sdk/ontology/objects/SiteRiskProfile.ts",
-      "sha256": "642d1e230c27f0b937dffd9a171ca2a56e36bd263684a689bca19572f499c42c"
+      "sha256": "43a40af69751d0fa040058e95bc4c486e9593b14788e3a5fb548af9881aaf799"
     },
     {
       "path": "sdk/ontology/objects/SonaeReadinessReview.ts",
-      "sha256": "a50cb736e04e59ddb8d319a0b65652a87406381ec226b36b917915018c86b073"
+      "sha256": "ebefb432f23f54ea71d9f81ead1c407ae7acb99cff9a08511e707d66daf3d19f"
     },
     {
       "path": "sdk/ontology/queries.ts",
