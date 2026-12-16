@@ -13,7 +13,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DrillAttestation,
   EarlyWarningRelay,
+  RepositoryAnchor,
   HazardSignalRecord,
+  SekaiShushuDomain,
   PreparednessPlan,
   SiteRiskProfile,
   SonaeReadinessReview,

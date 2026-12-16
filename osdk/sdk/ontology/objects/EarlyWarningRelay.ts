@@ -17,30 +17,38 @@ import type {
 
 export namespace EarlyWarningRelay {
   export type PropertyKeys =
-    | 'acknowledged'
+    | 'acknowledgedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dispatchedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'messageContent'
-    | 'relayChannel'
-    | 'targetAudience'
+    | 'ontologyVerificationState'
+    | 'relayConfirmed'
+    | 'repositoryAnchorId'
+    | 'targetChannels'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly triggeringSignal: $SingleLinkAccessor<HazardSignalRecord>;
+    readonly sourceSignal: $SingleLinkAccessor<HazardSignalRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Acknowledged'
+     *   display name: 'AcknowledgedAt'
      */
-    readonly acknowledged: $PropType['boolean'] | undefined;
+    readonly acknowledgedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +88,27 @@ export namespace EarlyWarningRelay {
     /**
      *   property status: active
      *
-     *   display name: 'MessageContent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly messageContent: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelayChannel'
+     *   display name: 'RelayConfirmed'
      */
-    readonly relayChannel: $PropType['string'] | undefined;
+    readonly relayConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetAudience'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetAudience: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetChannels'
+     */
+    readonly targetChannels: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface EarlyWarningRelay extends $ObjectTypeDefinition {
     strictProps: EarlyWarningRelay.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EarlyWarningRelay';
-    description: 'Relayed early-warning message dispatched to downstream actors and community channels based on confirmed hazard signals.';
+    description: 'A dispatched relay event that propagates a hazard signal to downstream preparedness actors and community channels.';
     displayName: 'Early Warning Relay';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface EarlyWarningRelay extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      triggeringSignal: $ObjectMetadata.Link<HazardSignalRecord, false>;
+      sourceSignal: $ObjectMetadata.Link<HazardSignalRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +175,15 @@ export interface EarlyWarningRelay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Acknowledged'
+       *   display name: 'AcknowledgedAt'
        */
-      acknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      acknowledgedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +223,27 @@ export interface EarlyWarningRelay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MessageContent'
+       *   display name: 'OntologyVerificationState'
        */
-      messageContent: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelayChannel'
+       *   display name: 'RelayConfirmed'
        */
-      relayChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      relayConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetAudience'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetAudience: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetChannels'
+       */
+      targetChannels: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

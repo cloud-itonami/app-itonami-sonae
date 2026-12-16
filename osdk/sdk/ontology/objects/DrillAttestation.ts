@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PreparednessPlan } from './PreparednessPlan.js';
+import type { SonaeReadinessReview } from './SonaeReadinessReview.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +19,25 @@ import type {
 export namespace DrillAttestation {
   export type PropertyKeys =
     | 'attestedBy'
+    | 'canonicalTargetId'
     | 'conductedAt'
     | 'createdAt'
-    | 'drillName'
+    | 'drillPassed'
+    | 'drillType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'outcome'
-    | 'participatingUnits'
+    | 'ontologyVerificationState'
+    | 'participantCount'
+    | 'repositoryAnchorId'
+    | 'responseTimeSeconds'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly validatedPlan: $SingleLinkAccessor<PreparednessPlan>;
+    readonly governingPlan: $SingleLinkAccessor<PreparednessPlan>;
+    readonly supportingAttestations: SonaeReadinessReview.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +47,12 @@ export namespace DrillAttestation {
      *   display name: 'AttestedBy'
      */
     readonly attestedBy: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +68,15 @@ export namespace DrillAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'DrillName'
+     *   display name: 'DrillPassed'
      */
-    readonly drillName: $PropType['string'] | undefined;
+    readonly drillPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DrillType'
+     */
+    readonly drillType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +104,27 @@ export namespace DrillAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipatingUnits'
+     *   display name: 'ParticipantCount'
      */
-    readonly participatingUnits: $PropType['integer'] | undefined;
+    readonly participantCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResponseTimeSeconds'
+     */
+    readonly responseTimeSeconds: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +167,7 @@ export interface DrillAttestation extends $ObjectTypeDefinition {
     strictProps: DrillAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DrillAttestation';
-    description: 'Attestation record for a preparedness drill or exercise, verifying readiness and documenting outcomes.';
+    description: 'A formal attestation record documenting the execution and outcome of a preparedness drill.';
     displayName: 'Drill Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface DrillAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      validatedPlan: $ObjectMetadata.Link<PreparednessPlan, false>;
+      governingPlan: $ObjectMetadata.Link<PreparednessPlan, false>;
+      supportingAttestations: $ObjectMetadata.Link<SonaeReadinessReview, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +195,12 @@ export interface DrillAttestation extends $ObjectTypeDefinition {
        *   display name: 'AttestedBy'
        */
       attestedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +216,15 @@ export interface DrillAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DrillName'
+       *   display name: 'DrillPassed'
        */
-      drillName: $PropertyDef<'string', 'nullable', 'single'>;
+      drillPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DrillType'
+       */
+      drillType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +252,27 @@ export interface DrillAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'OntologyVerificationState'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipatingUnits'
+       *   display name: 'ParticipantCount'
        */
-      participatingUnits: $PropertyDef<'integer', 'nullable', 'single'>;
+      participantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResponseTimeSeconds'
+       */
+      responseTimeSeconds: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

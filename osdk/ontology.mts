@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,99 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-sonae under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objSiteRiskProfile = defineObject({
-  apiName: "SiteRiskProfile",
-  displayName: "Site Risk Profile",
-  pluralDisplayName: "Site Risk Profiles",
-  description: "Assessed risk profile for a geographic site, capturing hazard exposure, vulnerability, and historical incident data.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    siteName: str(),
-    latitude: dbl(),
-    longitude: dbl(),
-    riskLevel: str(),
-    populationDensity: int(),
-    lastAssessment: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objHazardSignalRecord = defineObject({
   apiName: "HazardSignalRecord",
   displayName: "Hazard Signal Record",
   pluralDisplayName: "Hazard Signal Records",
-  description: "Recorded hazard signal from an authoritative monitoring source, representing a detected precursor event.",
+  description: "An authoritative early-warning signal received from a registered warning source, representing a detected pre-disaster hazard condition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     signalSource: str(),
-    hazardType: str(),
-    severity: int(),
+    hazardCategory: str(),
+    severityLevel: int(),
     detectedAt: ts(),
-    confidence: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    relayStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +155,51 @@ export const objEarlyWarningRelay = defineObject({
   apiName: "EarlyWarningRelay",
   displayName: "Early Warning Relay",
   pluralDisplayName: "Early Warning Relays",
-  description: "Relayed early-warning message dispatched to downstream actors and community channels based on confirmed hazard signals.",
+  description: "A dispatched relay event that propagates a hazard signal to downstream preparedness actors and community channels.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    relayChannel: str(),
-    messageContent: str(),
     dispatchedAt: ts(),
-    acknowledged: bool(),
-    targetAudience: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetChannels: str(),
+    acknowledgedAt: ts(),
+    relayConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSiteRiskProfile = defineObject({
+  apiName: "SiteRiskProfile",
+  displayName: "Site Risk Profile",
+  pluralDisplayName: "Site Risk Profiles",
+  description: "A risk assessment record for a specific geographic site, capturing vulnerability, exposure, and mitigation posture.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    siteName: str(),
+    riskScore: dbl(),
+    populationAtRisk: int(),
+    lastAssessedAt: ts(),
+    mitigationActive: bool(),
+    vulnerableGroupCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +209,24 @@ export const objPreparednessPlan = defineObject({
   apiName: "PreparednessPlan",
   displayName: "Preparedness Plan",
   pluralDisplayName: "Preparedness Plans",
-  description: "Community-level preparedness plan documenting mitigation measures, resource pre-positioning, and evacuation readiness.",
+  description: "A structured preparedness plan for a site or community, detailing evacuation routes, resource pre-positioning, and communication protocols.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    planName: str(),
-    coverageArea: str(),
-    resourceInventory: str(),
-    lastReviewed: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    planVersion: str(),
+    evacuationRoutes: str(),
+    resourceStagingPoints: int(),
+    lastReviewedAt: ts(),
+    planActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +236,25 @@ export const objDrillAttestation = defineObject({
   apiName: "DrillAttestation",
   displayName: "Drill Attestation",
   pluralDisplayName: "Drill Attestations",
-  description: "Attestation record for a preparedness drill or exercise, verifying readiness and documenting outcomes.",
+  description: "A formal attestation record documenting the execution and outcome of a preparedness drill.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    drillName: str(),
-    participatingUnits: int(),
+    drillType: str(),
     conductedAt: ts(),
-    outcome: str(),
+    participantCount: int(),
+    responseTimeSeconds: dbl(),
     attestedBy: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    drillPassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,39 +264,65 @@ export const objSonaeReadinessReview = defineObject({
   apiName: "SonaeReadinessReview",
   displayName: "Sonae Readiness Review",
   pluralDisplayName: "Sonae Readiness Reviews",
-  description: "Periodic readiness review assessing the overall preparedness posture across all monitored sites and plans.",
+  description: "A governance review cycle that assesses overall preparedness posture and authorizes or denies readiness certification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    reviewPeriod: str(),
-    overallReadiness: str(),
-    sitesReviewed: int(),
+    reviewScope: str(),
+    reviewerIdentity: str(),
     concludedAt: ts(),
-    actionItemsOpen: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    readinessScore: dbl(),
+    certificationGranted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSiteRiskProfileHasHazardSignal = defineLink({
-  apiName: "siteRiskProfileHasHazardSignal",
+export const linkHazardSignalToRelay = defineLink({
+  apiName: "hazardSignalToRelay",
   one: {
-    object: objSiteRiskProfile,
+    object: objHazardSignalRecord,
     metadata: {
-      apiName: "hazardSignals",
-      displayName: "hazardSignals",
-      pluralDisplayName: "hazardSignals",
+      apiName: "relayEvents",
+      displayName: "relayEvents",
+      pluralDisplayName: "relayEvents",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objHazardSignalRecord,
+    object: objEarlyWarningRelay,
+    metadata: {
+      apiName: "sourceSignal",
+      displayName: "sourceSignal",
+      pluralDisplayName: "sourceSignal",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSiteRiskToPreparednessPlan = defineLink({
+  apiName: "siteRiskToPreparednessPlan",
+  one: {
+    object: objSiteRiskProfile,
+    metadata: {
+      apiName: "associatedPlans",
+      displayName: "associatedPlans",
+      pluralDisplayName: "associatedPlans",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPreparednessPlan,
     metadata: {
       apiName: "riskProfile",
       displayName: "riskProfile",
@@ -248,109 +333,132 @@ export const linkSiteRiskProfileHasHazardSignal = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkHazardSignalTriggeredWarningRelay = defineLink({
-  apiName: "hazardSignalTriggeredWarningRelay",
-  one: {
-    object: objHazardSignalRecord,
-    metadata: {
-      apiName: "warningRelays",
-      displayName: "warningRelays",
-      pluralDisplayName: "warningRelays",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objEarlyWarningRelay,
-    metadata: {
-      apiName: "triggeringSignal",
-      displayName: "triggeringSignal",
-      pluralDisplayName: "triggeringSignal",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSiteRiskProfileCoveredByPlan = defineLink({
-  apiName: "siteRiskProfileCoveredByPlan",
-  one: {
-    object: objSiteRiskProfile,
-    metadata: {
-      apiName: "preparednessPlans",
-      displayName: "preparednessPlans",
-      pluralDisplayName: "preparednessPlans",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPreparednessPlan,
-    metadata: {
-      apiName: "coveredSite",
-      displayName: "coveredSite",
-      pluralDisplayName: "coveredSite",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPreparednessPlanValidatedByDrill = defineLink({
-  apiName: "preparednessPlanValidatedByDrill",
+export const linkPreparednessPlanToDrillAttestation = defineLink({
+  apiName: "preparednessPlanToDrillAttestation",
   one: {
     object: objPreparednessPlan,
     metadata: {
-      apiName: "drillAttestations",
-      displayName: "drillAttestations",
-      pluralDisplayName: "drillAttestations",
+      apiName: "drillRecords",
+      displayName: "drillRecords",
+      pluralDisplayName: "drillRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objDrillAttestation,
     metadata: {
-      apiName: "validatedPlan",
-      displayName: "validatedPlan",
-      pluralDisplayName: "validatedPlan",
+      apiName: "governingPlan",
+      displayName: "governingPlan",
+      pluralDisplayName: "governingPlan",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReadinessReviewCoversSite = defineLink({
-  apiName: "readinessReviewCoversSite",
+export const linkDrillAttestationToReadinessReview = defineLink({
+  apiName: "drillAttestationToReadinessReview",
   one: {
-    object: objSonaeReadinessReview,
+    object: objDrillAttestation,
     metadata: {
-      apiName: "reviewedSites",
-      displayName: "reviewedSites",
-      pluralDisplayName: "reviewedSites",
+      apiName: "supportingAttestations",
+      displayName: "supportingAttestations",
+      pluralDisplayName: "supportingAttestations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSiteRiskProfile,
+    object: objSonaeReadinessReview,
     metadata: {
-      apiName: "reviewingReview",
-      displayName: "reviewingReview",
-      pluralDisplayName: "reviewingReview",
+      apiName: "reviewContext",
+      displayName: "reviewContext",
+      pluralDisplayName: "reviewContext",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkSiteRiskToHazardSignal = defineLink({
+  apiName: "siteRiskToHazardSignal",
+  one: {
+    object: objSiteRiskProfile,
+    metadata: {
+      apiName: "observedSignals",
+      displayName: "observedSignals",
+      pluralDisplayName: "observedSignals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHazardSignalRecord,
+    metadata: {
+      apiName: "riskSubject",
+      displayName: "riskSubject",
+      pluralDisplayName: "riskSubject",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "sonaePreparednessToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "sonaePreparednessGovernedRecords",
+      displayName: "sonaePreparednessGovernedRecords",
+      pluralDisplayName: "sonaePreparednessGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHazardSignalRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "sonaePreparednessToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "sonaePreparednessDomainItems",
+      displayName: "sonaePreparednessDomainItems",
+      pluralDisplayName: "sonaePreparednessDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objHazardSignalRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterHazardSignal = defineCreateObjectAction({
   objectType: objHazardSignalRecord,
   apiName: "register-hazard-signal",
   displayName: "Register Hazard Signal",
-  description: "Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing.",
+  description: "Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     signalSource: reqStr(),
-    hazardType: reqStr(),
-    severity: reqInt(),
+    hazardCategory: reqStr(),
+    severityLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,13 +471,13 @@ export const actionDispatchEarlyWarning = defineCreateObjectAction({
   objectType: objEarlyWarningRelay,
   apiName: "dispatch-early-warning",
   displayName: "Dispatch Early Warning",
-  description: "Creates and dispatches an early-warning relay message to designated downstream actors and community channels.",
+  description: "Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    relayChannel: reqStr(),
-    messageContent: reqStr(),
     dispatchedAt: reqTs(),
+    targetChannels: reqStr(),
+    acknowledgedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,13 +490,13 @@ export const actionUpdateSiteRiskProfile = defineCreateObjectAction({
   objectType: objSiteRiskProfile,
   apiName: "update-site-risk-profile",
   displayName: "Update Site Risk Profile",
-  description: "Updates the risk assessment for a geographic site, recalculating aggregate risk level and population exposure metrics.",
+  description: "Updates the risk score, population-at-risk, and mitigation status for a site risk profile based on new assessment data.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     siteName: reqStr(),
-    latitude: reqDbl(),
-    longitude: reqDbl(),
+    riskScore: reqDbl(),
+    populationAtRisk: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +509,13 @@ export const actionConductPreparednessDrill = defineCreateObjectAction({
   objectType: objDrillAttestation,
   apiName: "conduct-preparedness-drill",
   displayName: "Conduct Preparedness Drill",
-  description: "Records the completion of a preparedness drill exercise and generates an attestation with outcome classification.",
+  description: "Records the execution of a preparedness drill and generates an attestation with measured response metrics.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    drillName: reqStr(),
-    participatingUnits: reqInt(),
+    drillType: reqStr(),
     conductedAt: reqTs(),
+    participantCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +528,13 @@ export const actionConcludeReadinessReview = defineCreateObjectAction({
   objectType: objSonaeReadinessReview,
   apiName: "conclude-readiness-review",
   displayName: "Conclude Readiness Review",
-  description: "Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items.",
+  description: "Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    reviewPeriod: reqStr(),
-    overallReadiness: reqStr(),
-    sitesReviewed: reqInt(),
+    reviewScope: reqStr(),
+    reviewerIdentity: reqStr(),
+    concludedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

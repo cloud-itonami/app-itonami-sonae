@@ -2,7 +2,7 @@
   "actionTypes": {
     "conclude-readiness-review": {
       "apiName": "conclude-readiness-review",
-      "description": "Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items.",
+      "description": "Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification.",
       "displayName": "Conclude Readiness Review",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "actionItemsOpen": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActionItemsOpen",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certificationGranted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CertificationGranted",
           "required": false,
           "typeClasses": []
         },
@@ -26,7 +35,7 @@
           },
           "description": "",
           "displayName": "ConcludedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,30 +127,48 @@
             }
           }
         },
-        "overallReadiness": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OverallReadiness",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "reviewPeriod": {
+        "readinessScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReadinessScore",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewPeriod",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewScope",
           "required": true,
           "typeClasses": []
         },
-        "sitesReviewed": {
+        "reviewerIdentity": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SitesReviewed",
+          "displayName": "ReviewerIdentity",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "conduct-preparedness-drill": {
       "apiName": "conduct-preparedness-drill",
-      "description": "Records the completion of a preparedness drill exercise and generates an attestation with outcome classification.",
+      "description": "Records the execution of a preparedness drill and generates an attestation with measured response metrics.",
       "displayName": "Conduct Preparedness Drill",
       "operations": [
         {
@@ -184,6 +211,15 @@
           },
           "description": "",
           "displayName": "AttestedBy",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -205,12 +241,21 @@
           "required": true,
           "typeClasses": []
         },
-        "drillName": {
+        "drillPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DrillPassed",
+          "required": false,
+          "typeClasses": []
+        },
+        "drillType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DrillName",
+          "displayName": "DrillType",
           "required": true,
           "typeClasses": []
         },
@@ -294,22 +339,40 @@
             }
           }
         },
-        "outcome": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Outcome",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "participatingUnits": {
+        "participantCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ParticipatingUnits",
+          "displayName": "ParticipantCount",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "responseTimeSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ResponseTimeSeconds",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +399,7 @@
     },
     "dispatch-early-warning": {
       "apiName": "dispatch-early-warning",
-      "description": "Creates and dispatches an early-warning relay message to designated downstream actors and community channels.",
+      "description": "Dispatches an early warning relay event linked to a registered hazard signal, propagating the alert to downstream preparedness actors.",
       "displayName": "Dispatch Early Warning",
       "operations": [
         {
@@ -345,12 +408,21 @@
         }
       ],
       "parameters": {
-        "acknowledged": {
+        "acknowledgedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Acknowledged",
+          "displayName": "AcknowledgedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -452,31 +524,40 @@
             }
           }
         },
-        "messageContent": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MessageContent",
-          "required": true,
-          "typeClasses": []
-        },
-        "relayChannel": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RelayChannel",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetAudience": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetAudience",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "relayConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RelayConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetChannels": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetChannels",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +584,7 @@
     },
     "register-hazard-signal": {
       "apiName": "register-hazard-signal",
-      "description": "Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing.",
+      "description": "Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline.",
       "displayName": "Register Hazard Signal",
       "operations": [
         {
@@ -512,12 +593,12 @@
         }
       ],
       "parameters": {
-        "confidence": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "Confidence",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -619,21 +700,48 @@
             }
           }
         },
-        "hazardType": {
+        "hazardCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HazardType",
+          "displayName": "HazardCategory",
           "required": true,
           "typeClasses": []
         },
-        "severity": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relayStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelayStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityLevel": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "Severity",
+          "displayName": "SeverityLevel",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +778,7 @@
     },
     "update-site-risk-profile": {
       "apiName": "update-site-risk-profile",
-      "description": "Updates the risk assessment for a geographic site, recalculating aggregate risk level and population exposure metrics.",
+      "description": "Updates the risk score, population-at-risk, and mitigation status for a site risk profile based on new assessment data.",
       "displayName": "Update Site Risk Profile",
       "operations": [
         {
@@ -679,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,49 +885,58 @@
             }
           }
         },
-        "lastAssessment": {
+        "lastAssessedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastAssessment",
+          "displayName": "LastAssessedAt",
           "required": false,
           "typeClasses": []
         },
-        "latitude": {
+        "mitigationActive": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "Latitude",
-          "required": true,
-          "typeClasses": []
-        },
-        "longitude": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "Longitude",
-          "required": true,
-          "typeClasses": []
-        },
-        "populationDensity": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PopulationDensity",
+          "displayName": "MitigationActive",
           "required": false,
           "typeClasses": []
         },
-        "riskLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RiskLevel",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "populationAtRisk": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PopulationAtRisk",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
+          "required": true,
           "typeClasses": []
         },
         "siteName": {
@@ -839,6 +965,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "vulnerableGroupCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "VulnerableGroupCount",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.update-site-risk-profile",
@@ -847,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-sonae under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DrillAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,12 +1093,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "validatedPlan",
+          "apiName": "governingPlan",
           "cardinality": "ONE",
-          "displayName": "validatedPlan",
+          "displayName": "governingPlan",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PreparednessPlan.preparedness-plan-validated-by-drill.DrillAttestation",
+          "linkTypeRid": "ri.PreparednessPlan.preparedness-plan-to-drill-attestation.DrillAttestation",
           "objectTypeApiName": "PreparednessPlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "supportingAttestations",
+          "cardinality": "MANY",
+          "displayName": "supportingAttestations",
+          "linkTypeRid": "ri.DrillAttestation.drill-attestation-to-readiness-review.SonaeReadinessReview",
+          "objectTypeApiName": "SonaeReadinessReview",
           "status": "ACTIVE"
         }
       ],
@@ -979,7 +1114,7 @@
         "aliases": [],
         "apiName": "DrillAttestation",
         "datasources": [],
-        "description": "Attestation record for a preparedness drill or exercise, verifying readiness and documenting outcomes.",
+        "description": "A formal attestation record documenting the execution and outcome of a preparedness drill.",
         "displayName": "Drill Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -995,6 +1130,18 @@
             },
             "displayName": "AttestedBy",
             "rid": "ri.DrillAttestation.attestedBy",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DrillAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1025,12 +1172,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "drillName": {
+          "drillPassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DrillPassed",
+            "rid": "ri.DrillAttestation.drillPassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "drillType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DrillName",
-            "rid": "ri.DrillAttestation.drillName",
+            "displayName": "DrillType",
+            "rid": "ri.DrillAttestation.drillType",
             "status": {
               "type": "active"
             },
@@ -1085,24 +1244,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Outcome",
-            "rid": "ri.DrillAttestation.outcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DrillAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "participatingUnits": {
+          "participantCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ParticipatingUnits",
-            "rid": "ri.DrillAttestation.participatingUnits",
+            "displayName": "ParticipantCount",
+            "rid": "ri.DrillAttestation.participantCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DrillAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "responseTimeSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ResponseTimeSeconds",
+            "rid": "ri.DrillAttestation.responseTimeSeconds",
             "status": {
               "type": "active"
             },
@@ -1143,7 +1326,7 @@
     "EarlyWarningRelay": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1152,11 +1335,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "triggeringSignal",
+          "apiName": "sourceSignal",
           "cardinality": "ONE",
-          "displayName": "triggeringSignal",
+          "displayName": "sourceSignal",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HazardSignalRecord.hazard-signal-triggered-warning-relay.EarlyWarningRelay",
+          "linkTypeRid": "ri.HazardSignalRecord.hazard-signal-to-relay.EarlyWarningRelay",
           "objectTypeApiName": "HazardSignalRecord",
           "status": "ACTIVE"
         }
@@ -1165,7 +1348,7 @@
         "aliases": [],
         "apiName": "EarlyWarningRelay",
         "datasources": [],
-        "description": "Relayed early-warning message dispatched to downstream actors and community channels based on confirmed hazard signals.",
+        "description": "A dispatched relay event that propagates a hazard signal to downstream preparedness actors and community channels.",
         "displayName": "Early Warning Relay",
         "icon": {
           "color": "#2D72D2",
@@ -1175,12 +1358,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "acknowledged": {
+          "acknowledgedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "Acknowledged",
-            "rid": "ri.EarlyWarningRelay.acknowledged",
+            "displayName": "AcknowledgedAt",
+            "rid": "ri.EarlyWarningRelay.acknowledgedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EarlyWarningRelay.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1259,36 +1454,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageContent": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MessageContent",
-            "rid": "ri.EarlyWarningRelay.messageContent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EarlyWarningRelay.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relayChannel": {
+          "relayConfirmed": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RelayChannel",
-            "rid": "ri.EarlyWarningRelay.relayChannel",
+            "displayName": "RelayConfirmed",
+            "rid": "ri.EarlyWarningRelay.relayConfirmed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetAudience": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetAudience",
-            "rid": "ri.EarlyWarningRelay.targetAudience",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EarlyWarningRelay.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetChannels": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetChannels",
+            "rid": "ri.EarlyWarningRelay.targetChannels",
             "status": {
               "type": "active"
             },
@@ -1329,7 +1536,7 @@
     "HazardSignalRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1338,20 +1545,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "riskProfile",
+          "apiName": "relayEvents",
+          "cardinality": "MANY",
+          "displayName": "relayEvents",
+          "linkTypeRid": "ri.HazardSignalRecord.hazard-signal-to-relay.EarlyWarningRelay",
+          "objectTypeApiName": "EarlyWarningRelay",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "riskSubject",
           "cardinality": "ONE",
-          "displayName": "riskProfile",
+          "displayName": "riskSubject",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SiteRiskProfile.site-risk-profile-has-hazard-signal.HazardSignalRecord",
+          "linkTypeRid": "ri.SiteRiskProfile.site-risk-to-hazard-signal.HazardSignalRecord",
           "objectTypeApiName": "SiteRiskProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "warningRelays",
-          "cardinality": "MANY",
-          "displayName": "warningRelays",
-          "linkTypeRid": "ri.HazardSignalRecord.hazard-signal-triggered-warning-relay.EarlyWarningRelay",
-          "objectTypeApiName": "EarlyWarningRelay",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sonae-preparedness-to-repository-anchor.HazardSignalRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sonae-preparedness-to-canonical-parent.HazardSignalRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1359,7 +1584,7 @@
         "aliases": [],
         "apiName": "HazardSignalRecord",
         "datasources": [],
-        "description": "Recorded hazard signal from an authoritative monitoring source, representing a detected precursor event.",
+        "description": "An authoritative early-warning signal received from a registered warning source, representing a detected pre-disaster hazard condition.",
         "displayName": "Hazard Signal Record",
         "icon": {
           "color": "#2D72D2",
@@ -1369,12 +1594,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "confidence": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "Confidence",
-            "rid": "ri.HazardSignalRecord.confidence",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HazardSignalRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1453,24 +1678,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardType": {
+          "hazardCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HazardType",
-            "rid": "ri.HazardSignalRecord.hazardType",
+            "displayName": "HazardCategory",
+            "rid": "ri.HazardSignalRecord.hazardCategory",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severity": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HazardSignalRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relayStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelayStatus",
+            "rid": "ri.HazardSignalRecord.relayStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HazardSignalRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityLevel": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "Severity",
-            "rid": "ri.HazardSignalRecord.severity",
+            "displayName": "SeverityLevel",
+            "rid": "ri.HazardSignalRecord.severityLevel",
             "status": {
               "type": "active"
             },
@@ -1523,7 +1784,7 @@
     "PreparednessPlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1532,19 +1793,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredSite",
+          "apiName": "riskProfile",
           "cardinality": "ONE",
-          "displayName": "coveredSite",
+          "displayName": "riskProfile",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SiteRiskProfile.site-risk-profile-covered-by-plan.PreparednessPlan",
+          "linkTypeRid": "ri.SiteRiskProfile.site-risk-to-preparedness-plan.PreparednessPlan",
           "objectTypeApiName": "SiteRiskProfile",
           "status": "ACTIVE"
         },
         {
-          "apiName": "drillAttestations",
+          "apiName": "drillRecords",
           "cardinality": "MANY",
-          "displayName": "drillAttestations",
-          "linkTypeRid": "ri.PreparednessPlan.preparedness-plan-validated-by-drill.DrillAttestation",
+          "displayName": "drillRecords",
+          "linkTypeRid": "ri.PreparednessPlan.preparedness-plan-to-drill-attestation.DrillAttestation",
           "objectTypeApiName": "DrillAttestation",
           "status": "ACTIVE"
         }
@@ -1553,7 +1814,7 @@
         "aliases": [],
         "apiName": "PreparednessPlan",
         "datasources": [],
-        "description": "Community-level preparedness plan documenting mitigation measures, resource pre-positioning, and evacuation readiness.",
+        "description": "A structured preparedness plan for a site or community, detailing evacuation routes, resource pre-positioning, and communication protocols.",
         "displayName": "Preparedness Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1563,12 +1824,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "coverageArea": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoverageArea",
-            "rid": "ri.PreparednessPlan.coverageArea",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PreparednessPlan.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1611,6 +1872,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "evacuationRoutes": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvacuationRoutes",
+            "rid": "ri.PreparednessPlan.evacuationRoutes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1635,48 +1908,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.PreparednessPlan.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastReviewed": {
+          "lastReviewedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastReviewed",
-            "rid": "ri.PreparednessPlan.lastReviewed",
+            "displayName": "LastReviewedAt",
+            "rid": "ri.PreparednessPlan.lastReviewedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanName",
-            "rid": "ri.PreparednessPlan.planName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PreparednessPlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resourceInventory": {
+          "planActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "PlanActive",
+            "rid": "ri.PreparednessPlan.planActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResourceInventory",
-            "rid": "ri.PreparednessPlan.resourceInventory",
+            "displayName": "PlanVersion",
+            "rid": "ri.PreparednessPlan.planVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PreparednessPlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resourceStagingPoints": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ResourceStagingPoints",
+            "rid": "ri.PreparednessPlan.resourceStagingPoints",
             "status": {
               "type": "active"
             },
@@ -1717,7 +2014,7 @@
     "SiteRiskProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1726,28 +2023,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "hazardSignals",
+          "apiName": "associatedPlans",
           "cardinality": "MANY",
-          "displayName": "hazardSignals",
-          "linkTypeRid": "ri.SiteRiskProfile.site-risk-profile-has-hazard-signal.HazardSignalRecord",
-          "objectTypeApiName": "HazardSignalRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "preparednessPlans",
-          "cardinality": "MANY",
-          "displayName": "preparednessPlans",
-          "linkTypeRid": "ri.SiteRiskProfile.site-risk-profile-covered-by-plan.PreparednessPlan",
+          "displayName": "associatedPlans",
+          "linkTypeRid": "ri.SiteRiskProfile.site-risk-to-preparedness-plan.PreparednessPlan",
           "objectTypeApiName": "PreparednessPlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "reviewingReview",
-          "cardinality": "ONE",
-          "displayName": "reviewingReview",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SonaeReadinessReview.readiness-review-covers-site.SiteRiskProfile",
-          "objectTypeApiName": "SonaeReadinessReview",
+          "apiName": "observedSignals",
+          "cardinality": "MANY",
+          "displayName": "observedSignals",
+          "linkTypeRid": "ri.SiteRiskProfile.site-risk-to-hazard-signal.HazardSignalRecord",
+          "objectTypeApiName": "HazardSignalRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1755,7 +2043,7 @@
         "aliases": [],
         "apiName": "SiteRiskProfile",
         "datasources": [],
-        "description": "Assessed risk profile for a geographic site, capturing hazard exposure, vulnerability, and historical incident data.",
+        "description": "A risk assessment record for a specific geographic site, capturing vulnerability, exposure, and mitigation posture.",
         "displayName": "Site Risk Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1765,6 +2053,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SiteRiskProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1825,60 +2125,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastAssessment": {
+          "lastAssessedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastAssessment",
-            "rid": "ri.SiteRiskProfile.lastAssessment",
+            "displayName": "LastAssessedAt",
+            "rid": "ri.SiteRiskProfile.lastAssessedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latitude": {
+          "mitigationActive": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "Latitude",
-            "rid": "ri.SiteRiskProfile.latitude",
+            "displayName": "MitigationActive",
+            "rid": "ri.SiteRiskProfile.mitigationActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "longitude": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "Longitude",
-            "rid": "ri.SiteRiskProfile.longitude",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "populationDensity": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PopulationDensity",
-            "rid": "ri.SiteRiskProfile.populationDensity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "riskLevel": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskLevel",
-            "rid": "ri.SiteRiskProfile.riskLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SiteRiskProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "populationAtRisk": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PopulationAtRisk",
+            "rid": "ri.SiteRiskProfile.populationAtRisk",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SiteRiskProfile.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.SiteRiskProfile.riskScore",
             "status": {
               "type": "active"
             },
@@ -1920,6 +2232,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "vulnerableGroupCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "VulnerableGroupCount",
+            "rid": "ri.SiteRiskProfile.vulnerableGroupCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SiteRiskProfile",
@@ -1931,7 +2255,7 @@
     "SonaeReadinessReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1940,11 +2264,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "reviewedSites",
-          "cardinality": "MANY",
-          "displayName": "reviewedSites",
-          "linkTypeRid": "ri.SonaeReadinessReview.readiness-review-covers-site.SiteRiskProfile",
-          "objectTypeApiName": "SiteRiskProfile",
+          "apiName": "reviewContext",
+          "cardinality": "ONE",
+          "displayName": "reviewContext",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DrillAttestation.drill-attestation-to-readiness-review.SonaeReadinessReview",
+          "objectTypeApiName": "DrillAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1952,7 +2277,7 @@
         "aliases": [],
         "apiName": "SonaeReadinessReview",
         "datasources": [],
-        "description": "Periodic readiness review assessing the overall preparedness posture across all monitored sites and plans.",
+        "description": "A governance review cycle that assesses overall preparedness posture and authorizes or denies readiness certification.",
         "displayName": "Sonae Readiness Review",
         "icon": {
           "color": "#2D72D2",
@@ -1962,12 +2287,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "actionItemsOpen": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActionItemsOpen",
-            "rid": "ri.SonaeReadinessReview.actionItemsOpen",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SonaeReadinessReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certificationGranted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CertificationGranted",
+            "rid": "ri.SonaeReadinessReview.certificationGranted",
             "status": {
               "type": "active"
             },
@@ -2046,36 +2383,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "overallReadiness": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OverallReadiness",
-            "rid": "ri.SonaeReadinessReview.overallReadiness",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SonaeReadinessReview.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewPeriod": {
+          "readinessScore": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "ReviewPeriod",
-            "rid": "ri.SonaeReadinessReview.reviewPeriod",
+            "displayName": "ReadinessScore",
+            "rid": "ri.SonaeReadinessReview.readinessScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sitesReviewed": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SitesReviewed",
-            "rid": "ri.SonaeReadinessReview.sitesReviewed",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SonaeReadinessReview.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewScope",
+            "rid": "ri.SonaeReadinessReview.reviewScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerIdentity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerIdentity",
+            "rid": "ri.SonaeReadinessReview.reviewerIdentity",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2473,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sonaePreparednessGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "sonaePreparednessGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.sonae-preparedness-to-repository-anchor.HazardSignalRecord",
+          "objectTypeApiName": "HazardSignalRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "sonaePreparednessDomainItems",
+          "cardinality": "MANY",
+          "displayName": "sonaePreparednessDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.sonae-preparedness-to-canonical-parent.HazardSignalRecord",
+          "objectTypeApiName": "HazardSignalRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiSonae",
-    "description": "Governed ontology for civilian pre-disaster foresight, hazard monitoring, early-warning relay, and community preparedness planning within the Itonami public-operations plane.",
+    "description": "Governed ontology for civilian pre-disaster foresight, hazard signal relay, site risk profiling, preparedness planning, drill attestation, and readiness review within the Itonami public-operations pla",
     "displayName": "Sonae Pre-Disaster Preparedness Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-sonae-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

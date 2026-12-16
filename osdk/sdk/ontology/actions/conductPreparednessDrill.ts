@@ -17,6 +17,12 @@ export namespace conductPreparednessDrill {
       nullable: true;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     conductedAt: {
       displayName: 'ConductedAt';
       multiplicity: false;
@@ -29,8 +35,14 @@ export namespace conductPreparednessDrill {
       nullable: false;
       type: 'timestamp';
     };
-    drillName: {
-      displayName: 'DrillName';
+    drillPassed: {
+      displayName: 'DrillPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    drillType: {
+      displayName: 'DrillType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +71,29 @@ export namespace conductPreparednessDrill {
       nullable: false;
       type: 'string';
     };
-    outcome: {
-      displayName: 'Outcome';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    participatingUnits: {
-      displayName: 'ParticipatingUnits';
+    participantCount: {
+      displayName: 'ParticipantCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    responseTimeSeconds: {
+      displayName: 'ResponseTimeSeconds';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +110,20 @@ export namespace conductPreparednessDrill {
   };
 
   /**
-   * Records the completion of a preparedness drill exercise and generates an attestation with outcome classification.
+   * Records the execution of a preparedness drill and generates an attestation with measured response metrics.
    */
   export interface Params {
     readonly attestedBy?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly conductedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly drillName: ActionParam.PrimitiveType<'string'>;
+    readonly drillPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly drillType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +133,13 @@ export namespace conductPreparednessDrill {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly outcome?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly participatingUnits: ActionParam.PrimitiveType<'integer'>;
+    readonly participantCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly responseTimeSeconds?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace conductPreparednessDrill {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the completion of a preparedness drill exercise and generates an attestation with outcome classification.
+     * Records the execution of a preparedness drill and generates an attestation with measured response metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: conductPreparednessDrill.Params,
@@ -132,29 +164,33 @@ export namespace conductPreparednessDrill {
 }
 
 /**
- * Records the completion of a preparedness drill exercise and generates an attestation with outcome classification.
+ * Records the execution of a preparedness drill and generates an attestation with measured response metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} [attestedBy]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} conductedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} drillName
+ * @param {ActionParam.PrimitiveType<"boolean">} [drillPassed]
+ * @param {ActionParam.PrimitiveType<"string">} drillType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [outcome]
- * @param {ActionParam.PrimitiveType<"integer">} participatingUnits
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} participantCount
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [responseTimeSeconds]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface conductPreparednessDrill extends ActionDefinition<conductPreparednessDrill.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'conductPreparednessDrill';
-    description: 'Records the completion of a preparedness drill exercise and generates an attestation with outcome classification.';
+    description: 'Records the execution of a preparedness drill and generates an attestation with measured response metrics.';
     displayName: 'Conduct Preparedness Drill';
     modifiedEntities: {
       DrillAttestation: {

@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerHazardSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidence: {
-      displayName: 'Confidence';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,14 +53,32 @@ export namespace registerHazardSignal {
       nullable: false;
       type: 'string';
     };
-    hazardType: {
-      displayName: 'HazardType';
+    hazardCategory: {
+      displayName: 'HazardCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    severity: {
-      displayName: 'Severity';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    relayStatus: {
+      displayName: 'RelayStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    severityLevel: {
+      displayName: 'SeverityLevel';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -86,10 +104,10 @@ export namespace registerHazardSignal {
   };
 
   /**
-   * Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing.
+   * Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline.
    */
   export interface Params {
-    readonly confidence?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,9 +121,15 @@ export namespace registerHazardSignal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardType: ActionParam.PrimitiveType<'string'>;
+    readonly hazardCategory: ActionParam.PrimitiveType<'string'>;
 
-    readonly severity: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly relayStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
 
     readonly signalSource: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +141,7 @@ export namespace registerHazardSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing.
+     * Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerHazardSignal.Params,
@@ -132,21 +156,24 @@ export namespace registerHazardSignal {
 }
 
 /**
- * Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing.
+ * Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [confidence]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hazardType
- * @param {ActionParam.PrimitiveType<"integer">} severity
+ * @param {ActionParam.PrimitiveType<"string">} hazardCategory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [relayStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} severityLevel
  * @param {ActionParam.PrimitiveType<"string">} signalSource
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace registerHazardSignal {
 export interface registerHazardSignal extends ActionDefinition<registerHazardSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerHazardSignal';
-    description: 'Registers a new hazard signal from an authoritative monitoring source into the ontology for downstream processing.';
+    description: 'Registers a new hazard signal from an authoritative warning source into the ontology, initiating the early-warning relay pipeline.';
     displayName: 'Register Hazard Signal';
     modifiedEntities: {
       HazardSignalRecord: {

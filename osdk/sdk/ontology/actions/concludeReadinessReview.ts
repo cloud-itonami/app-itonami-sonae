@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace concludeReadinessReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actionItemsOpen: {
-      displayName: 'ActionItemsOpen';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    certificationGranted: {
+      displayName: 'CertificationGranted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     concludedAt: {
       displayName: 'ConcludedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -53,23 +59,35 @@ export namespace concludeReadinessReview {
       nullable: false;
       type: 'string';
     };
-    overallReadiness: {
-      displayName: 'OverallReadiness';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    readinessScore: {
+      displayName: 'ReadinessScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerIdentity: {
+      displayName: 'ReviewerIdentity';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewPeriod: {
-      displayName: 'ReviewPeriod';
+    reviewScope: {
+      displayName: 'ReviewScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    sitesReviewed: {
-      displayName: 'SitesReviewed';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,14 @@ export namespace concludeReadinessReview {
   };
 
   /**
-   * Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items.
+   * Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification.
    */
   export interface Params {
-    readonly actionItemsOpen?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly concludedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly certificationGranted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly concludedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace concludeReadinessReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly overallReadiness: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewPeriod: ActionParam.PrimitiveType<'string'>;
+    readonly readinessScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly sitesReviewed: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerIdentity: ActionParam.PrimitiveType<'string'>;
+
+    readonly reviewScope: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace concludeReadinessReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items.
+     * Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: concludeReadinessReview.Params,
@@ -132,29 +156,32 @@ export namespace concludeReadinessReview {
 }
 
 /**
- * Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items.
+ * Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [actionItemsOpen]
- * @param {ActionParam.PrimitiveType<"timestamp">} [concludedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [certificationGranted]
+ * @param {ActionParam.PrimitiveType<"timestamp">} concludedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} overallReadiness
- * @param {ActionParam.PrimitiveType<"string">} reviewPeriod
- * @param {ActionParam.PrimitiveType<"integer">} sitesReviewed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} [readinessScore]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerIdentity
+ * @param {ActionParam.PrimitiveType<"string">} reviewScope
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface concludeReadinessReview extends ActionDefinition<concludeReadinessReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'concludeReadinessReview';
-    description: 'Finalizes a periodic readiness review, setting the overall readiness assessment and tallying open action items.';
+    description: 'Concludes a readiness review cycle by computing the composite readiness score and granting or denying certification.';
     displayName: 'Conclude Readiness Review';
     modifiedEntities: {
       SonaeReadinessReview: {

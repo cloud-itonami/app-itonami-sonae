@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteRiskProfile } from './SiteRiskProfile.js';
 import type { EarlyWarningRelay } from './EarlyWarningRelay.js';
+import type { SiteRiskProfile } from './SiteRiskProfile.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +20,36 @@ import type {
 
 export namespace HazardSignalRecord {
   export type PropertyKeys =
-    | 'confidence'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardType'
-    | 'severity'
+    | 'hazardCategory'
+    | 'ontologyVerificationState'
+    | 'relayStatus'
+    | 'repositoryAnchorId'
+    | 'severityLevel'
     | 'signalSource'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly riskProfile: $SingleLinkAccessor<SiteRiskProfile>;
-    readonly warningRelays: EarlyWarningRelay.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly relayEvents: EarlyWarningRelay.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly riskSubject: $SingleLinkAccessor<SiteRiskProfile>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Confidence'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidence: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +89,33 @@ export namespace HazardSignalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HazardType'
+     *   display name: 'HazardCategory'
      */
-    readonly hazardType: $PropType['string'] | undefined;
+    readonly hazardCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severity: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelayStatus'
+     */
+    readonly relayStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityLevel'
+     */
+    readonly severityLevel: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +164,7 @@ export interface HazardSignalRecord extends $ObjectTypeDefinition {
     strictProps: HazardSignalRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HazardSignalRecord';
-    description: 'Recorded hazard signal from an authoritative monitoring source, representing a detected precursor event.';
+    description: 'An authoritative early-warning signal received from a registered warning source, representing a detected pre-disaster hazard condition.';
     displayName: 'Hazard Signal Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +173,16 @@ export interface HazardSignalRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      riskProfile: $ObjectMetadata.Link<SiteRiskProfile, false>;
-      warningRelays: $ObjectMetadata.Link<EarlyWarningRelay, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      relayEvents: $ObjectMetadata.Link<EarlyWarningRelay, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      riskSubject: $ObjectMetadata.Link<SiteRiskProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +191,9 @@ export interface HazardSignalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Confidence'
+       *   display name: 'CanonicalTargetId'
        */
-      confidence: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +233,33 @@ export interface HazardSignalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardType'
+       *   display name: 'HazardCategory'
        */
-      hazardType: $PropertyDef<'string', 'nullable', 'single'>;
+      hazardCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'OntologyVerificationState'
        */
-      severity: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelayStatus'
+       */
+      relayStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityLevel'
+       */
+      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
